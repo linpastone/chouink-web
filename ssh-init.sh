@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 set -e
 
 echo "[1/4] 更新套件並安裝 openssh-server..."
@@ -6,6 +7,8 @@ sudo apt update && sudo apt install -y openssh-server
 
 echo "[2/4] 產生缺少的 SSH 主機金鑰..."
 sudo ssh-keygen -A
+
+sudo mkdir -p /run/sshd && sudo chmod 0755 /run/sshd
 
 echo "[3/4] 檢查 sshd 設定檔語法..."
 sudo sshd -t
